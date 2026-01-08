@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBSE School Homepage</title>
+<style>
+  :root {
+    /* New, softer UI palette */
+    --primary: #2563eb;
+    --primary-dark: #1e3a8a;
+    --accent: #f97316;
+    --bg: #0f172a;
+    --bg-soft: #020617;
+    --surface: #0b1220;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --card-bg: rgba(15,23,42,0.92);
+    --shadow: 0 18px 45px rgba(15,23,42,0.75);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1d3557 0, #020617 55%, #000 100%);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Layout containers */
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(18px);
+    background: linear-gradient(to right, rgba(15,23,42,0.95), rgba(15,23,42,0.82));
+    border-bottom: 1px solid rgba(148,163,184,0.25);
+  }
+  .nav {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .btn-login {
+    padding: 8px 18px;
+    background: radial-gradient(circle at 10% 0, #f97316, #ea580c);
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 10px 24px rgba(248,113,113,0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .btn-login:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 16px 36px rgba(248,113,113,0.55);
+  }
+  .school-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    white-space: nowrap;
+  }
+  /* Logo block */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 14px;
+    background: conic-gradient(from 210deg, #f97316, #2563eb, #22c55e, #f97316);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b1220;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.65);
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .logo-primary {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #e5e7eb;
+  }
+  .logo-sub {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top left, rgba(30,64,175,0.7), rgba(15,23,42,0.9));
+    border-radius: 999px;
+    padding: 6px 14px;
+    gap: 8px;
+    border: 1px solid rgba(148,163,184,0.35);
+  }
+  .search input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.9rem;
+    color: #e5e7eb;
+  }
+  .menu {
+    display: flex;
+    gap: 12px;
+    font-weight: 600;
+  }
+  .menu a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: background 0.18s ease, color 0.18s ease;
+    font-size: 0.9rem;
+    color: #e5e7eb;
+  }
+  .menu a:hover { background: rgba(37,99,235,0.2); color: #bfdbfe; }
+
+  /* Hero / split section */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 42px 22px 30px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(15,23,42,0.1), rgba(15,23,42,0.92));
+    pointer-events: none;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    /* India-based school campus background */
+    background: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    filter: brightness(0.7);
+    z-index: -2;
+    transform-origin: center center;
+    animation: heroPan 22s ease-in-out infinite alternate;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(15,23,42,0.82));
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(148,163,184,0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(15,23,42,0.95);
+    border-color: rgba(96,165,250,0.9);
+  }
+  .card h3 {
+    margin-bottom: 6px;
+    color: #e5e7eb;
+    font-size: 1.1rem;
+  }
+  .steps, .faculty {
+    display: grid;
+    gap: 12px;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(51,65,85,0.8);
+  }
+  .item img {
+    width: 86px; height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(15,23,42,0.85);
+  }
+  .item h4 {
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+    color: #e5e7eb;
+  }
+  .item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  /* Gallery */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 22px 50px;
+    background: linear-gradient(180deg, rgba(15,23,42,0.3), rgba(15,23,42,0.1));
+    border-radius: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  .section h2 {
+    margin-bottom: 32px;
+    color: #e5e7eb;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .gallery {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: stretch;
+    align-items: stretch;
+  }
+  .gallery figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    aspect-ratio: 4 / 3;
+    background: #020617;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(30,64,175,0.3);
+    cursor: pointer;
+  }
+  .gallery figure:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(30,64,175,0.4);
+    border-color: rgba(30,64,175,0.6);
+  }
+  .gallery img {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gallery figure:hover img { 
+    transform: scale(1.1); 
+  }
+  .gallery figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.98), rgba(15,23,42,0.7), transparent);
+    color: #e5e7eb;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-align: center;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+  }
+  .gallery figure:hover figcaption {
+    transform: translateY(0);
+  }
+
+  /* Why Choose Us Section */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .highlight-card {
+    background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(249,115,22,0.05));
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(37,99,235,0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .highlight-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(37,99,235,0.6);
+    background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(249,115,22,0.1));
+  }
+  .highlight-icon {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+  }
+  .highlight-card h4 {
+    margin-bottom: 8px;
+    color: #e5e7eb;
+    font-size: 1rem;
+  }
+  .highlight-card p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+  }
+
+  /* Stats Section */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .stat-box {
+    background: linear-gradient(145deg, rgba(30,64,175,0.15), rgba(249,115,22,0.08));
+    padding: 28px 20px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(30,64,175,0.3);
+    transition: all 0.3s ease;
+  }
+  .stat-box:hover {
+    transform: scale(1.05);
+    border-color: rgba(249,115,22,0.6);
+  }
+  .stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #f97316;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    font-weight: 600;
+  }
+
+  /* Testimonials */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .testimonial {
+    background: linear-gradient(145deg, rgba(15,23,42,0.88), rgba(30,64,175,0.1));
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(96,165,250,0.2);
+    transition: all 0.3s ease;
+  }
+  .testimonial:hover {
+    transform: translateY(-4px);
+    border-color: rgba(96,165,250,0.5);
+    box-shadow: 0 12px 36px rgba(37,99,235,0.2);
+  }
+  .testimonial-stars {
+    color: #f97316;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+  }
+  .testimonial-text {
+    font-size: 0.95rem;
+    color: #e5e7eb;
+    margin-bottom: 16px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .testimonial-author {
+    font-weight: 600;
+    color: #bfdbfe;
+    font-size: 0.9rem;
+  }
+  .testimonial-role {
+    font-size: 0.8rem;
+    color: #9ca3af;
+  }
+
+  /* Events Section */
+  .events-list {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .event-item {
+    background: linear-gradient(to right, rgba(37,99,235,0.1), rgba(15,23,42,0.6));
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 4px solid #f97316;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 18px;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  .event-item:hover {
+    border-left-color: #22c55e;
+    background: linear-gradient(to right, rgba(37,99,235,0.15), rgba(34,197,94,0.08));
+  }
+  .event-date {
+    text-align: center;
+    padding: 12px;
+    background: rgba(249,115,22,0.2);
+    border-radius: 10px;
+  }
+  .event-month {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .event-day {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #f97316;
+  }
+  .event-details h4 {
+    margin-bottom: 4px;
+    color: #e5e7eb;
+    font-size: 0.95rem;
+  }
+  .event-details p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  /* Scholarships Section */
+  .scholarship-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .scholarship-card {
+    background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(249,115,22,0.08));
+    padding: 28px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(34,197,94,0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .scholarship-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(34,197,94,0.6);
+    background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(249,115,22,0.12));
+    box-shadow: 0 12px 36px rgba(34,197,94,0.2);
+  }
+  .scholarship-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .scholarship-card h4 {
+    margin-bottom: 10px;
+    color: #e5e7eb;
+    font-size: 0.95rem;
+  }
+  .scholarship-card p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 14px;
+  }
+  .learn-more {
+    display: inline-block;
+    color: #f97316;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+  }
+  .learn-more:hover {
+    color: #bfdbfe;
+    transform: translateX(4px);
+  }
+
+  /* Footer */
+  footer {
+    background: #020617;
+    color: #e8eef7;
+    padding: 28px 22px;
+    margin-top: auto;
+    border-top: 1px solid rgba(30,64,175,0.6);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    align-items: center;
+  }
+  .footer-inner h3 { margin-bottom: 10px; color: #e5e7eb; }
+  .footer-inner p { color: #9ca3af; }
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .social-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37,99,235,0.2);
+    border-radius: 10px;
+    color: #bfdbfe;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(37,99,235,0.4);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .social-icon:hover {
+    background: #2563eb;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* Simple entrance animations */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .fade-in-up {
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.35s; }
+
+  /* Slow background motion */
+  @keyframes heroPan {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 1024px) {
+    .gallery {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+  }
+  @media (max-width: 768px) {
+    .nav { grid-template-columns: auto 1fr; grid-template-rows: auto auto; }
+    .school-name { order: 1; }
+    .search { grid-column: 1 / span 2; }
+    .menu { justify-content: flex-end; }
+    .item { grid-template-columns: 70px 1fr; }
+    .item img { width: 70px; height: 60px; }
+    .gallery { 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 16px;
+    }
+    .section {
+      padding: 32px 18px 40px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+    .section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 28px;
+    }
+  }
+  @media (max-width: 520px) {
+    .nav { grid-template-columns: 1fr; }
+    .search { grid-column: 1; }
+    .menu { justify-content: flex-start; flex-wrap: wrap; }
+    .item { grid-template-columns: 1fr; text-align: left; }
+    .item img { width: 100%; height: 140px; }
+    .gallery { 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 14px;
+    }
+    .section { 
+      padding: 24px 16px 32px; 
+      border-radius: 16px;
+    }
+    .section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+    }
+    .gallery figcaption {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+  }
+  /* Float animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+</style>
+
+</head>
+
+<body>
+<div class="page">
+  <header>
+    <div class="nav">
+      <button class="btn-login">Login</button>
+      <div class="logo">
+        <div class="logo-mark">Green</div>
+        <div class="logo-text">
+          <span class="logo-primary">Greenfield</span>
+          <span class="logo-sub">CBSE School</span>
+        </div>
+      </div>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7a90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line></svg>
+        <input type="search" placeholder="Search..." />
+      </div>
+      <nav class="menu">
+        <a href="#">Home</a>
+        <a href="#">Admissions</a>
+        <a href="#">Academics</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="card fade-in-up delay-1">
+        <h3>Teaching Steps</h3>
+        <div class="steps">
+          <div class="item">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=400&q=80" alt="Students learning in classroom" />
+            <div>
+              <h4>Step 1: Concept</h4>
+              <p>Interactive lessons build strong foundations with real-world links.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="/LogIn_Project/image1.png" alt="Students doing science experiment" />
+            <div>
+              <h4>Step 2: Practice</h4>
+              <p>Hands-on labs and activities reinforce learning by doing.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="image7.png" alt="Teacher assessing student work" />
+            <div>
+              <h4>Step 3: Assess</h4>
+              <p>Regular feedback and assessments guide every learner’s progress.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-in-up delay-2">
+        <h3>Our Faculty</h3>
+        <div class="faculty">
+          <div class="item">
+            <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80" alt="Indian female teacher" />
+            <div>
+              <h4>Dr. Asha Menon</h4>
+              <p>Principal · 20+ yrs in CBSE leadership.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="image8.png" alt="Indian male teacher" />
+            <div>
+              <h4>Mr. Rahul Verma</h4>
+              <p>Science Dept · STEM innovator & mentor.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="image9.png" alt="Indian arts teacher" />
+            <div>
+              <h4>Ms. Kavya Rao</h4>
+              <p>Arts & Humanities · Holistic learning advocate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Campus Life & Activities</h2>
+    <div class="gallery">
+      <figure>
+        <img src="Playground.png" alt="Indian school playground" />
+        <figcaption>Playground</figcaption>
+      </figure>
+      <figure>
+        <img src="karate.png" alt="Karate class in India" />
+        <figcaption>Karate</figcaption>
+      </figure>
+      <figure>
+        <img src="image6.png" alt="Silambam practice" />
+        <figcaption>Silambam</figcaption>
+      </figure>
+      <figure>
+        <img src="cricket1.png" alt="Cricket in India" />
+        <figcaption>Cricket</figcaption>
+      </figure>
+      <figure>
+        <img src="Kabbadi.png" alt="Kabaddi game" />
+        <figcaption>Kabaddi</figcaption>
+      </figure>
+      <figure>
+        <img src="FoodBall.png" alt="Football match in India" />
+        <figcaption>Football</figcaption>
+      </figure>
+      <figure>
+        <img src="kho-kho.png" alt="Kho-Kho game" />
+        <figcaption>Kho-Kho</figcaption>
+      </figure>
+      <figure>
+        <img src="arts.png" alt="Indian school arts" />
+        <figcaption>Arts</figcaption>
+      </figure>
+      <figure>
+        <img src="Drawing.png" alt="Drawing activity" />
+        <figcaption>Drawing</figcaption>
+      </figure>
+      <figure>
+        <img src="sports.png" alt="Indian school sports" />
+        <figcaption>Sports</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Why Choose Greenfield?</h2>
+    <div class="highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon">🎓</div>
+        <h4>Academic Excellence</h4>
+        <p>CBSE-affiliated with consistent 95%+ pass rate and award-winning faculty.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🔬</div>
+        <h4>Modern Facilities</h4>
+        <p>State-of-the-art labs, digital classrooms, and a comprehensive library.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🌟</div>
+        <h4>Holistic Development</h4>
+        <p>Sports, arts, music, and leadership programs for all-round growth.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">👥</div>
+        <h4>Mentorship Culture</h4>
+        <p>1:1 guidance from experienced mentors supporting individual progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>School Achievements</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">2500+</div>
+        <div class="stat-label">Happy Students</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Pass Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Expert Faculty</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Student Testimonials</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Greenfield transformed my academic journey. The teachers care deeply, and I've made lifelong friends here."</p>
+        <div class="testimonial-author">Priya Sharma</div>
+        <div class="testimonial-role">Class XII, Science Stream</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The labs and sports facilities are incredible. I developed confidence both in studies and sports."</p>
+        <div class="testimonial-author">Arjun Kumar</div>
+        <div class="testimonial-role">Class X, Sports Captain</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Ms. Kavya's arts program helped me discover my passion. This school celebrates every talent."</p>
+        <div class="testimonial-author">Aisha Patel</div>
+        <div class="testimonial-role">Class XI, Arts Stream</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Upcoming Events</h2>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="event-date">
+          <div class="event-month">Feb</div>
+          <div class="event-day">14</div>
+        </div>
+        <div class="event-details">
+          <h4>Annual Science Fair 2026</h4>
+          <p>Students showcase innovative projects and experiments.</p>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="event-month">Mar</div>
+          <div class="event-day">21</div>
+        </div>
+        <div class="event-details">
+          <h4>Inter-School Sports Championship</h4>
+          <p>Compete with schools across the district in various sports.</p>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date">
+          <div class="event-month">Apr</div>
+          <div class="event-day">05</div>
+        </div>
+        <div class="event-details">
+          <h4>Cultural Fest & Awards Night</h4>
+          <p>Celebrate talents with music, dance, and theatre performances.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Scholarships & Financial Aid</h2>
+    <div class="scholarship-grid">
+      <div class="scholarship-card">
+        <div class="scholarship-icon">🏆</div>
+        <h4>Merit Scholarships</h4>
+        <p>Up to 50% tuition waiver for top-performing students based on entrance exams.</p>
+        <a href="#" class="learn-more">Learn More →</a>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">🤝</div>
+        <h4>Need-Based Support</h4>
+        <p>Financial assistance available for deserving families meeting eligibility criteria.</p>
+        <a href="#" class="learn-more">Learn More →</a>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">⚡</div>
+        <h4>Sports Excellence Award</h4>
+        <p>Special scholarships for students excelling in national and state-level sports.</p>
+        <a href="#" class="learn-more">Learn More →</a>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">🎨</div>
+        <h4>Arts & Culture Grant</h4>
+        <p>Support for students pursuing excellence in music, dance, theatre, and visual arts.</p>
+        <a href="#" class="learn-more">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What Parents Say</h2>
+    <div class="parent-reviews">
+      <div class="parent-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My daughter's confidence and academic performance have improved dramatically. The school's holistic approach to education is exceptional."</p>
+        <div class="reviewer-info">
+          <strong>Mrs. Deepti Gupta</strong>
+          <span>Parent of Class VIII Student</span>
+        </div>
+      </div>
+      <div class="parent-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Outstanding faculty, modern infrastructure, and a nurturing environment. My son looks forward to school every day!"</p>
+        <div class="reviewer-info">
+          <strong>Mr. Vikram Singh</strong>
+          <span>Parent of Class V Student</span>
+        </div>
+      </div>
+      <div class="parent-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The school seamlessly blends academics with personality development. Great communication from management."</p>
+        <div class="reviewer-info">
+          <strong>Dr. Anjali Patel</strong>
+          <span>Parent of Class XI Student</span>
+        </div>
+      </div>
+      <div class="parent-review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Greenfield truly cares about each child's individual growth. Highly recommended for parents seeking quality education."</p>
+        <div class="reviewer-info">
+          <strong>Mr. Arjun Mishra</strong>
+          <span>Parent of Class IX Student</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Alumni Success Stories</h2>
+    <div class="alumni-grid">
+      <div class="alumni-card">
+        <div class="alumni-image-placeholder">🎓</div>
+        <h4>IIT Delhi Admission</h4>
+        <p class="alumni-year">Class of 2023</p>
+        <p class="alumni-desc">Rohit Kumar secured AIR 156 in JEE Advanced and is now pursuing Computer Science at IIT Delhi.</p>
+      </div>
+      <div class="alumni-card">
+        <div class="alumni-image-placeholder">🏥</div>
+        <h4>AIIMS Medical Student</h4>
+        <p class="alumni-year">Class of 2022</p>
+        <p class="alumni-desc">Dr. Sneha Verma qualified NEET with 680+ marks and is studying medicine at AIIMS Delhi.</p>
+      </div>
+      <div class="alumni-card">
+        <div class="alumni-image-placeholder">🌍</div>
+        <h4>International Scholar</h4>
+        <p class="alumni-year">Class of 2021</p>
+        <p class="alumni-desc">Aditya Chopra received a full scholarship to study at Oxford University in International Relations.</p>
+      </div>
+      <div class="alumni-card">
+        <div class="alumni-image-placeholder">💼</div>
+        <h4>Tech Industry Leader</h4>
+        <p class="alumni-year">Class of 2020</p>
+        <p class="alumni-desc">Priya Nair works as a Software Engineer at Google and mentors current Greenfield students.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Innovation & Technology Hub</h2>
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">💻</div>
+        <h4>AI & Coding Lab</h4>
+        <p>Students learn Python, AI/ML, web development with industry-standard tools and mentorship from tech professionals.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🤖</div>
+        <h4>Robotics Club</h4>
+        <p>State-of-the-art robotics lab where students build and program robots, compete in national competitions.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">📚</div>
+        <h4>Digital Library</h4>
+        <p>Access to 50,000+ e-books, research journals, and online learning platforms 24/7.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🎬</div>
+        <h4>Media Production Studio</h4>
+        <p>Professional studio for video production, podcasting, and multimedia projects with expert guidance.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🔬</div>
+        <h4>Smart Science Lab</h4>
+        <p>Interactive labs with VR-enhanced experiments for physics, chemistry, and biology studies.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🌐</div>
+        <h4>Virtual Classrooms</h4>
+        <p>Hybrid learning model with live sessions, recorded lectures, and interactive online assessments.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>About Us</h3>
+        <p>Greenfield CBSE School nurtures curiosity, creativity, and character. With modern labs, libraries, and sports infrastructure, we foster holistic growth for every learner.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="#" style="color: #96f2d7;">Admissions</a></p>
+        <p><a href="#" style="color: #96f2d7;">Academics</a></p>
+        <p><a href="#" style="color: #96f2d7;">About School</a></p>
+        <p><a href="#" style="color: #96f2d7;">Events</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>123 Learning Avenue, Springfield</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@greenfieldcbse.edu</p>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <p>Connect with us on social media for updates and stories.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" title="Facebook">f</a>
+          <a href="#" class="social-icon" title="Twitter">𝕏</a>
+          <a href="#" class="social-icon" title="Instagram">📷</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
